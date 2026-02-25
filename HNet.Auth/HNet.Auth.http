@@ -1,0 +1,6 @@
+@HNet.Auth_HostAddress = http://localhost:5134
+
+GET {{HNet.Auth_HostAddress}}/auth/register
+Accept: application/json
+
+###
