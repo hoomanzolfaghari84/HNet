@@ -7,7 +7,7 @@ namespace HNet.Auth.Features
     public static class RegisterUser
     {
 
-        public record Request(String Email, String Password);
+        public record Request(string Email, string Password);
 
         public static void MapEndpoint(IEndpointRouteBuilder app)
         {
