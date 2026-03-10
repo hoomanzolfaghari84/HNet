@@ -10,21 +10,24 @@ using HNet.Domain.Models.Posts.ValueObjects;
 public class Post : AggregateRoot<Guid>
 {
     public Guid AuthorProfileId { get; private set; }
+    public Guid UserId { get; private set; } // The user that is the owner of this profile.
+                                             // including to make checks not need to load a profile
     public PostContent Content { get; private set; }
     public DateTime CreatedAt { get; private set; }
     public DateTime? EditedAt { get; private set; }
 
-    private readonly List<Guid> _likes = new();
+    private readonly List<Guid> _likes = []; // Guid here is profile id
     public IReadOnlyCollection<Guid> Likes => _likes.AsReadOnly();
 
-    private readonly List<Comment> _comments = new();
+    private readonly List<Comment> _comments = [];
     public IReadOnlyCollection<Comment> Comments => _comments.AsReadOnly();
     private Post() { }
 
-    public Post(Guid id, Guid authorProfileId, PostContent content)
+    public Post(Guid id, Guid authorProfileId, Guid userId, PostContent content)
     {
         Id = id;
         AuthorProfileId = authorProfileId;
+        UserId = userId;
         Content = content;
         CreatedAt = DateTime.UtcNow;
 
@@ -38,14 +41,15 @@ public class Post : AggregateRoot<Guid>
         AddDomainEvent(new PostEdited(Id, DateTime.UtcNow));
     }
 
-    public void Like(Guid userId)
+    public void Like(Guid profileId)
     {
-        if (!_likes.Contains(userId)) _likes.Add(userId);
+         if (!_likes.Contains(profileId)) _likes.Add(profileId);
+         else _likes.Remove(profileId);
     }
 
-    public void Unlike(Guid userId)
+    public void Unlike(Guid profileId)
     {
-        _likes.Remove(userId);
+        _likes.Remove(profileId);
     }
 
     public void AddComment(Comment comment)

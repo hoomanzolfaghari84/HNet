@@ -9,27 +9,30 @@ namespace HNet.Domain.Models.Profiles
     
     public class Profile : AggregateRoot<Guid>
     {
-        private readonly List<FollowRelation> _followers = new();
-        private readonly List<Guid> _pendingRequests = new();
+        private readonly List<FollowRelation> _followers = [];
+        private readonly List<Guid> _pendingRequests = [];
 
-        public Guid UserId { get; private set; }
+        public Guid UserId { get; private set; } // This is the user's identity id, who can have different profiles
+        public string ProfileName {  get; private set; }
         public PrivacySettings Privacy { get; private set; }
-        public string? Description { get; private set; }
+        public string? Description { get; private set; } // why private set ??
 
         public IReadOnlyCollection<FollowRelation> Followers => _followers;
 
         private Profile() { } // EF
 
-        public Profile(Guid profileId, Guid userId, PrivacySettings privacy)
+        public Profile(Guid profileId, Guid userId, string profileName, PrivacySettings privacy, string? description = null)
         {
             Id = profileId;
             UserId = userId;
+            SetProfileName(profileName);
             Privacy = privacy;
+            Description = description;
         }
 
-        public void RequestFollow(Guid followerProfileId)
+        public void RequestFollow(Guid followerProfileId) // when another profile is requesting to follow this profile
         {
-            if (_followers.Any(f => f.FollowerProfileId == followerProfileId))
+            if (_followers.Any(f => f.FollowerId == followerProfileId))
                 throw new DomainException("Already following");
 
             if (Privacy.IsPrivate)
@@ -54,6 +57,22 @@ namespace HNet.Domain.Models.Profiles
             _followers.Add(relation);
 
             AddDomainEvent(new FollowAccepted(Id, followerProfileId, DateTime.UtcNow));
+        }
+
+        public void SetDescription(string? description)
+        {
+            Description = description;
+        }
+
+        public void SetPrivacySettings(bool isPrivate)
+        {
+            Privacy = new PrivacySettings(isPrivate);
+        }
+
+        public void SetProfileName(string profileName)
+        {
+            if (string.IsNullOrEmpty(profileName)) throw new DomainException("ProfileName cannot be empty or null");
+            ProfileName = profileName;
         }
     }
 }
