@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>bf917ee7-be19-4299-93d6-ba861e110771</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HNet.Domain\HNet.Domain.csproj" />
+    <ProjectReference Include="..\HNet.Social.Application\HNet.Social.Application.csproj" />
+    <ProjectReference Include="..\HNet.Social.Contracts\HNet.Social.Contracts.csproj" />
+    <ProjectReference Include="..\HNet.Social.Infrastructure\HNet.Social.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

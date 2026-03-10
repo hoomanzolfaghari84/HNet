@@ -1,0 +1,6 @@
+@HNet.Social.API_HostAddress = http://localhost:5005
+
+GET {{HNet.Social.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
