@@ -1,0 +1,26 @@
+﻿@page "/profile"
+
+<h3>Profile</h3>
+
+
+
+@code {
+    public ProfileDetailsDTO ProfileDetails { get; set; }
+    public List<PostPreviewDTO> Posts { get; set; }
+
+    public Profile(Guid profileId)
+    {
+        // ProfileDetails = ;//TODO: GET
+        // Posts = ;//TODO: GET
+    }
+
+
+    public sealed record ProfileDetailsDTO(
+        Guid ProfileId,
+            string ProfileName,
+            string? Description,
+            int NumFollowing,
+            int NumFollowers);
+
+    public sealed record PostPreviewDTO(Guid PostId, Guid Description);
+}

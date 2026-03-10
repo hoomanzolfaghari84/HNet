@@ -1,0 +1,86 @@
+﻿@page "/auth"
+@using static HNet.BlazorApp.Services.AuthenticationService
+
+<PageTitle>
+    Authentication
+</PageTitle>
+
+@if(IsLogin) {
+    <EditForm FormName="LoginForm" Model="LoginRequest" OnValidSubmit="SubmitLogin">
+        @* <DataAnnotationsValidator/>
+        <ValidationSummary/> *@
+
+        <div class="row">
+            <div class="col-md-4">
+                <label>Email:</label>
+                <input type="email" class="form-control" @bind-value="@LoginRequest.Email" />
+            </div>
+            <div class="col-md-4">
+                <label>Password:</label>
+                <input type="password" class="form-control" @bind-value="@LoginRequest.Password" />
+            </div>
+            <div class="col-md-12">
+                <button class="btn btn-primary" type="submit">
+                    Login
+                </button>
+                <button class="btn btn-secondary" onclick="@(() => IsLogin = false)">
+                    Register Instead
+                </button>
+            </div>
+        </div>
+
+    </EditForm>
+}
+else
+{
+    <EditForm FormName="RegisterForm" Model="RegisterRequest" OnValidSubmit="SubmitRegister">
+        @* <DataAnnotationsValidator/>
+        <ValidationSummary/> *@
+
+        <div class="row">
+            <div class="col-md-4">
+                <label>Email:</label>
+                <input type="email" class="form-control" @bind-value="@LoginRequest.Email" />
+            </div>
+            <div class="col-md-4">
+                <label>Password:</label>
+                <input type="password" class="form-control" @bind-value="@LoginRequest.Password" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Confirm Password:</label>
+                <input type="password" class="form-control" @bind-value="@LoginRequest.Password" />
+            </div>
+
+            <div class="col-md-12">
+                <button class="btn btn-primary" type="submit">
+                    Signup
+                </button>
+                <button class="btn btn-secondary" onclick="@(() => IsLogin = true)">
+                    Login Instead
+                </button>
+            </div>
+        </div>
+
+    </EditForm>
+}
+
+
+@code {
+    private bool IsLogin { get; set; } = true;
+    private LoginRequest LoginRequest { get; set; } = new LoginRequest();
+    private RegisterRequest RegisterRequest { get; set; } = new RegisterRequest();
+
+    private async Task SubmitLogin()
+    {
+        
+    }
+
+    private async Task SubmitRegister()
+    {
+
+    }
+
+}
+
+
