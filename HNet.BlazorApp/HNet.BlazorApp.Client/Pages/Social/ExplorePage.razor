@@ -1,0 +1,41 @@
+﻿@page "/explore"
+
+@using HNet.Social.Contracts.DTO
+<h3>ExplorePage</h3>
+
+
+@if (previews == null || previews.Count == 0)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <InputCheckbox @bind-Value="OnlyFollowings">Only See Posts From Following Profiles</InputCheckbox>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var preview in previews)
+            {
+                <tr>
+                    <td>@preview.Text</td>
+                    <td>@preview.AuthurId</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+
+    private bool OnlyFollowings { get; set; } = false;
+    private IList<GetPostPreviewResponse> previews = new List<GetPostPreviewResponse>();
+
+    private void GetPreviews()
+    {
+
+    }
+
+}

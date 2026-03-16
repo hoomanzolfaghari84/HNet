@@ -1,8 +1,9 @@
-﻿using System;
+﻿using HNet.Domain.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace HNet.Domain.Models.Profiles
+namespace HNet.Social.Domain.Models.Profiles
 {
     public sealed record FollowRequested(Guid TargetProfileId, Guid FollowerProfileId, DateTime OccurredAt)
     : DomainEvent(OccurredAt);

@@ -1,6 +1,6 @@
 ﻿using HNet.Domain.Exceptions;
 
-namespace HNet.Domain.Models.Profiles.ValueObjects
+namespace HNet.Social.Domain.Models.Profiles.ValueObjects
 {
     public sealed record FollowRelation(Guid FollowerId, Guid FollowingId, DateTime CreatedAt)
     {

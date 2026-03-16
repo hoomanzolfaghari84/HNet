@@ -1,9 +1,9 @@
 <Solution>
-  <Project Path="HNet.API/HNet.API.csproj" />
   <Project Path="HNet.Auth/HNet.Auth.csproj" />
   <Project Path="HNet.BlazorApp/HNet.BlazorApp.Client/HNet.BlazorApp.Client.csproj" />
   <Project Path="HNet.BlazorApp/HNet.BlazorApp/HNet.BlazorApp.csproj" />
-  <Project Path="HNet.Domain/HNet.Domain.csproj" Id="00cc17ce-34e4-44c0-8c0d-1d4ca8c06f8e" />
+  <Project Path="HNet.Domain/HNet.Social.Domain.csproj" Id="00cc17ce-34e4-44c0-8c0d-1d4ca8c06f8e" />
+  <Project Path="HNet.FileStorage/HNet.FileStorage.csproj" Id="9757f452-2d11-4c93-b1db-3143b352a822" />
   <Project Path="HNet.Social.API/HNet.Social.API.csproj" Id="6ae83208-321f-4bbd-924f-7f3b2d7d8dc8" />
   <Project Path="HNet.Social.Application/HNet.Social.Application.csproj" Id="6c031507-701b-4820-8c9b-398a242ea339" />
   <Project Path="HNet.Social.Contracts/HNet.Social.Contracts.csproj" Id="fa72bdfd-579f-4382-8051-389b461749fa" />

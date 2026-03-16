@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace HNet.Domain.Models.Posts.ValueObjects
+namespace HNet.Social.Domain.Models.Posts.ValueObjects
 {
     public sealed class PostContent
     {

@@ -1,9 +1,9 @@
-﻿using HNet.Domain.Models.Posts.ValueObjects;
+﻿using HNet.Social.Domain.Models.Posts.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace HNet.Domain.Models.Posts.Entities;
+namespace HNet.Social.Domain.Models.Posts.Entities;
 
 public class Comment
 {

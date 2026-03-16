@@ -1,6 +1,39 @@
 @HNet.Auth_HostAddress = http://localhost:5134
 
-GET {{HNet.Auth_HostAddress}}/auth/register
-Accept: application/json
+###
+
+POST {{HNet.Auth_HostAddress}}/api/auth/register
+Content-Type: application/json
+{
+    "email": "test@hnet.com",
+    "password": "Test#12345",
+    "passwordConfirm": "Test#12345"
+}
+
+### 
+
+POST {{HNet.Auth_HostAddress}}/api/auth/login 
+Host: localhost:5134
+Content-Type: application/json
+Content-Length: 65
+
+{
+    "email": "test@hnet.com",
+    "password": "Test#12345"
+}
 
 ###
+
+POST {{HNet.Auth_HostAddress}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "admin@hnet.com",
+    "password": "Admin#1234"
+}
+
+###
+
+GET {{HNet.Auth_HostAddress}}/api/auth/admin/ApplicationUser
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJITmV0Q2xpZW50IiwiaXNzIjoiSE5ldEFQSSIsImV4cCI6MTc3MzUzMjE3Miwic3ViIjoiYmQ0NTM1ZmYtMGQ0OC00MDU4LTg5ZDctM2U2ZGM0MWQ3ZWE3IiwiZW1haWwiOiJhZG1pbkBITmV0LmNvbSIsImp0aSI6ImZhMzFhMmI4LTY2ZGUtNDFmMC1hN2I3LTNhZGNmYzg5NzY0MiIsIm5iZiI6MTc3MzUzMTk5MiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJpYXQiOjE3NzM1MzE5OTJ9.KpQegc18zdrtWE6V8MLYphNmspjpd1GeAbPcEQsd_eA

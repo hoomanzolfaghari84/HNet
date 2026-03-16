@@ -1,5 +1,5 @@
-﻿using HNet.Domain.Contracts;
-using HNet.Domain.Models.Posts.ValueObjects;
+﻿using HNet.Social.Domain.Contracts;
+using HNet.Social.Domain.Models.Posts.ValueObjects;
 using HNet.Social.Application.Abstractions;
 
 namespace HNet.Social.Application.Posts.Handlers

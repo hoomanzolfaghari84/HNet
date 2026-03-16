@@ -1,7 +1,7 @@
-﻿using HNet.Domain.Contracts;
-using HNet.Domain.Models.Posts.ValueObjects;
-using HNet.Domain.Models.Posts.Entities;
+﻿using HNet.Social.Domain.Contracts;
 using HNet.Social.Application.Abstractions;
+using HNet.Social.Domain.Models.Posts.Entities;
+using HNet.Social.Domain.Models.Posts.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Text;

@@ -7,7 +7,7 @@ namespace HNet.Auth.Features
     public static class RegisterUser
     {
 
-        public record Request(string Email, string Password);
+        public record Request(string Email, string Password, string PasswordConfirm); // TODO add password confirm, add email confirm, add credentials
 
         public static void MapEndpoint(IEndpointRouteBuilder app)
         {
@@ -17,7 +17,13 @@ namespace HNet.Auth.Features
                 UserManager<ApplicationUser> userManager
                 ) =>
             {
-                using var transaction = await dbContext.Database.BeginTransactionAsync();
+
+                if (request.Password != request.PasswordConfirm)
+                {
+                    return Results.BadRequest("Passwords do not match.");
+                }
+
+                //using var transaction = await dbContext.Database.BeginTransactionAsync();
 
                 var user = new ApplicationUser()
                 {
@@ -32,9 +38,14 @@ namespace HNet.Auth.Features
                     return Results.BadRequest(identityResult.Errors);
                 }
 
-                // await userManager.AddToRoleAsync(user, )
-                
-                await transaction.CommitAsync();
+                IdentityResult addToRoleResult = await userManager.AddToRoleAsync(user, ApplicationRole.Roles.Member);
+
+                if (!addToRoleResult.Succeeded)
+                {
+                    return Results.BadRequest(addToRoleResult.Errors.Select(e => e.Description));
+                }
+                dbContext.SaveChanges();
+                //await transaction.CommitAsync();
                 return Results.Ok();
             });
         }

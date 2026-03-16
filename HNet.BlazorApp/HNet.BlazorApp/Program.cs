@@ -1,6 +1,6 @@
-using HNet.BlazorApp.Client.Pages;
+using HNet.BlazorApp.Client.Options;
+using HNet.BlazorApp.Client.Services;
 using HNet.BlazorApp.Components;
-using HNet.BlazorApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +9,11 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
 
-builder.Services.AddHttpClient<IProfileService, ProfileService>(client => { client.BaseAddress = new Uri("api/profile"); });
+builder.Services.AddScoped<AuthMessageHandler>();
+builder.Services.AddHttpClient("AuthorizedAPI").
+    AddHttpMessageHandler<AuthMessageHandler>();
+
+builder.Services.AddSingleton<APISettings>();
 
 var app = builder.Build();
 

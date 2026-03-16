@@ -1,4 +1,4 @@
-﻿using HNet.Domain.Models.Profiles;
+﻿using HNet.Social.Domain.Models.Profiles;
 using System;
 using System.Collections.Generic;
 using System.Text;

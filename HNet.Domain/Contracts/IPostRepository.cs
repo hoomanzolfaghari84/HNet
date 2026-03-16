@@ -1,9 +1,9 @@
-﻿using HNet.Domain.Models.Posts;
+﻿using HNet.Social.Domain.Models.Posts;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace HNet.Domain.Contracts
+namespace HNet.Social.Domain.Contracts
 {
     public interface IPostRepository
     {

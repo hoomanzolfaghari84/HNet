@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Auth Pipline",
+    "Projects": [
+      {
+        "Path": "HNet.Auth\\HNet.Auth.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "HNet.BlazorApp\\HNet.BlazorApp\\HNet.BlazorApp.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,25 +1,28 @@
-﻿using HNet.Auth.Models;
+﻿using HNet.Auth.Data;
+using HNet.Auth.Models;
+using HNet.Auth.Options;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
-using HNet.Auth.Data;
-using System.Text;
 using System.Security.Claims;
+using System.Text;
 
 namespace HNet.Auth.Features
 {
     public static class LoginUser
     {
-        public record Request(String Email, String Password);
+        public record Request(string Email, string Password);
 
         public static void MapEndpoint(IEndpointRouteBuilder app)
         {
             app.MapPost("login", async (Request request,
                 UserManager<ApplicationUser> userManager,
-                // Use the options pattern
-                IConfiguration configuration
+                IOptions<JwtSettings> jwtOptions
                 ) => 
             {
+                var jwtSettings = jwtOptions.Value;
+
                 var user = await userManager.FindByEmailAsync(request.Email);
 
                 if(user is null || ! await userManager.CheckPasswordAsync(user, request.Password))
@@ -30,7 +33,7 @@ namespace HNet.Auth.Features
                 var roles = await userManager.GetRolesAsync(user);
 
                 var signinKey = new SymmetricSecurityKey(
-                    Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"]!));
+                    Encoding.UTF8.GetBytes(jwtSettings.SecretKey!));
                 
                 var credentials = new SigningCredentials(signinKey, SecurityAlgorithms.HmacSha256);
 
@@ -50,10 +53,10 @@ namespace HNet.Auth.Features
                 var tokenDescriptor = new SecurityTokenDescriptor
                 {
                     Subject = new ClaimsIdentity(claims),
-                    Expires = DateTime.UtcNow.AddMinutes(configuration.GetValue<int>("Jwt:ExpirationInMinutes")),
+                    Expires = DateTime.UtcNow.AddMinutes(jwtSettings.ExpirationInMinutes),
                     SigningCredentials = credentials,
-                    Issuer = configuration["Jwt:Issuer"],
-                    Audience = configuration["Jwt:Audience"]
+                    Issuer = jwtSettings.Issuer,
+                    Audience = jwtSettings.Audience
                 };
 
                 var tokenHandler = new JsonWebTokenHandler();
@@ -62,7 +65,7 @@ namespace HNet.Auth.Features
 
                 return Results.Ok(new {
                     AccessToken = accessToken,
-                    ExpiresInMinutes = configuration.GetValue<int>("Jwt:ExpirationInMinutes")
+                    ExpiresInMinutes = jwtSettings.ExpirationInMinutes
                 });
 
             });

@@ -1,10 +1,11 @@
 ﻿using HNet.Domain.Exceptions;
-using HNet.Domain.Models.Profiles.ValueObjects;
+using HNet.Domain.Models;
+using HNet.Social.Domain.Models.Profiles.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace HNet.Domain.Models.Profiles
+namespace HNet.Social.Domain.Models.Profiles
 {
     
     public class Profile : AggregateRoot<Guid>

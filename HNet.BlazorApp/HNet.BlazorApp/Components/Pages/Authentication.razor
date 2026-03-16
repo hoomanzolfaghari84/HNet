@@ -1,86 +1,93 @@
 ﻿@page "/auth"
-@using static HNet.BlazorApp.Services.AuthenticationService
+@rendermode InteractiveAuto
 
-<PageTitle>
-    Authentication
-</PageTitle>
 
-@if(IsLogin) {
-    <EditForm FormName="LoginForm" Model="LoginRequest" OnValidSubmit="SubmitLogin">
-        @* <DataAnnotationsValidator/>
-        <ValidationSummary/> *@
+@using HNet.BlazorApp.Services
+@inject AuthenticationService AuthService
+@inject NavigationManager Nav
 
-        <div class="row">
+<PageTitle>Authentication</PageTitle>
+
+@if (IsLogin)
+{
+    <EditForm FormName="LoginForm" Model="@LoginRequest" OnValidSubmit="@SubmitLogin">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="row mb-3">
             <div class="col-md-4">
                 <label>Email:</label>
-                <input type="email" class="form-control" @bind-value="@LoginRequest.Email" />
+                <InputText type="email" class="form-control" @bind-Value="LoginRequest.Email" />
             </div>
             <div class="col-md-4">
                 <label>Password:</label>
-                <input type="password" class="form-control" @bind-value="@LoginRequest.Password" />
-            </div>
-            <div class="col-md-12">
-                <button class="btn btn-primary" type="submit">
-                    Login
-                </button>
-                <button class="btn btn-secondary" onclick="@(() => IsLogin = false)">
-                    Register Instead
-                </button>
+                <InputText type="password" class="form-control" @bind-Value="LoginRequest.Password" />
             </div>
         </div>
 
+        <div class="mt-3">
+            <button class="btn btn-primary" type="submit">Login</button>
+            <button class="btn btn-outline-secondary ms-2" @onclick="() => IsLogin = false" type="button">Signup instead</button>
+        </div>
     </EditForm>
 }
 else
 {
-    <EditForm FormName="RegisterForm" Model="RegisterRequest" OnValidSubmit="SubmitRegister">
-        @* <DataAnnotationsValidator/>
-        <ValidationSummary/> *@
+    <EditForm FormName="RegisterForm" Model="@RegisterRequest" OnValidSubmit="@SubmitRegister">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
 
-        <div class="row">
+        <div class="row mb-3">
             <div class="col-md-4">
                 <label>Email:</label>
-                <input type="email" class="form-control" @bind-value="@LoginRequest.Email" />
+                <InputText type="email" class="form-control" @bind-Value="RegisterRequest.Email" />
             </div>
             <div class="col-md-4">
                 <label>Password:</label>
-                <input type="password" class="form-control" @bind-value="@LoginRequest.Password" />
+                <InputText type="password" class="form-control" @bind-Value="RegisterRequest.Password" />
             </div>
-
             <div class="col-md-4">
                 <label>Confirm Password:</label>
-                <input type="password" class="form-control" @bind-value="@LoginRequest.Password" />
-            </div>
-
-            <div class="col-md-12">
-                <button class="btn btn-primary" type="submit">
-                    Signup
-                </button>
-                <button class="btn btn-secondary" onclick="@(() => IsLogin = true)">
-                    Login Instead
-                </button>
+                <InputText type="password" class="form-control" @bind-Value="RegisterRequest.ConfirmPassword" />
             </div>
         </div>
 
+        <div class="mt-3">
+            <button class="btn btn-primary" type="submit">Signup</button>
+            <button class="btn btn-outline-secondary ms-2" @onclick="() => IsLogin = true" type="button">Login instead</button>
+        </div>
     </EditForm>
 }
 
-
 @code {
-    private bool IsLogin { get; set; } = true;
-    private LoginRequest LoginRequest { get; set; } = new LoginRequest();
-    private RegisterRequest RegisterRequest { get; set; } = new RegisterRequest();
+    private bool IsLogin = true;
+    private readonly LoginRequest LoginRequest = new();
+    private readonly RegisterRequest RegisterRequest = new();
 
     private async Task SubmitLogin()
     {
-        
+        var result = await AuthService.LoginAsync(LoginRequest);
+        if (result.Success)
+        {
+            Nav.NavigateTo("/");
+        }
+        else
+        {
+            // display error message (you could use MudBlazor or Toast service)
+            Console.WriteLine(result.ErrorMessage);
+        }
     }
 
     private async Task SubmitRegister()
     {
-
+        var result = await AuthService.RegisterAsync(RegisterRequest);
+        if (result.Success)
+        {
+            IsLogin = true;
+        }
+        else
+        {
+            Console.WriteLine(result.ErrorMessage);
+        }
     }
-
 }
-
-

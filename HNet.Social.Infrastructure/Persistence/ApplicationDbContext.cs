@@ -1,5 +1,5 @@
-﻿using HNet.Domain.Models.Posts;
-using HNet.Domain.Models.Profiles;
+﻿using HNet.Social.Domain.Models.Posts;
+using HNet.Social.Domain.Models.Profiles;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

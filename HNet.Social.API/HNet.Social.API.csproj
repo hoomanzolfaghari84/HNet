@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HNet.Domain\HNet.Domain.csproj" />
+    <ProjectReference Include="..\HNet.Domain\HNet.Social.Domain.csproj" />
     <ProjectReference Include="..\HNet.Social.Application\HNet.Social.Application.csproj" />
     <ProjectReference Include="..\HNet.Social.Contracts\HNet.Social.Contracts.csproj" />
     <ProjectReference Include="..\HNet.Social.Infrastructure\HNet.Social.Infrastructure.csproj" />

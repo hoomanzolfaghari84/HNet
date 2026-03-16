@@ -8,4 +8,6 @@
                         string Content);
 
     public sealed record GetAllPostsRequest(Guid? AuthorProfileId, Guid? UserId = null);
+
+    public sealed record GetPostPreviewResponse(Guid PostId, Guid AuthurId, string Text);
 }

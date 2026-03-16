@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HNet.Domain\HNet.Domain.csproj" />
+    <ProjectReference Include="..\HNet.Domain\HNet.Social.Domain.csproj" />
   </ItemGroup>
 
 </Project>

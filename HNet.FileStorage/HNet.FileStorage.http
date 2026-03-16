@@ -1,0 +1,6 @@
+@HNet.FileStorage_HostAddress = http://localhost:5010
+
+GET {{HNet.FileStorage_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

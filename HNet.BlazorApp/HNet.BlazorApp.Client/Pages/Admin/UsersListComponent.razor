@@ -1,0 +1,166 @@
+﻿@using HNet.BlazorApp.Client.Options
+
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+@inject APISettings APISettings
+
+<div class="mb-3">
+    <input type="text" class="form-control" placeholder="Search by email or username..." @bind="searchTerm" @bind:event="oninput" @onkeyup="HandleSearchKeyUp" />
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Username</th>
+            <th>Roles</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (users == null)
+        {
+            <tr>
+                <td colspan="5">Loading users...</td>
+            </tr>
+        }
+        else if (!users.Any())
+        {
+            <tr>
+                <td colspan="5">No users found.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var user in users)
+            {
+                <tr>
+                    <td>@user.Id.ToString("N").Substring(0, 8)</td>
+                    <td>@user.Email</td>
+                    <td>@user.UserName</td>
+                    <td>@string.Join(", ", user.Roles)</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary me-2" @onclick="() => NavigateToEdit(user.Id)">Edit</button>
+                        @* <button class="btn btn-sm btn-danger" @onclick="() => DeleteUser(user.Id)">Delete</button> *@
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<nav aria-label="User pagination">
+    <ul class="pagination justify-content-center">
+        <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+            <button class="page-link" @onclick="() => ChangePage(currentPage - 1)">Previous</button>
+        </li>
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            var pageNumber = i;
+            <li class="page-item @(currentPage == pageNumber ? "active" : "")">
+                <button class="page-link" @onclick="() => ChangePage(pageNumber)">@pageNumber</button>
+            </li>
+        }
+        <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+            <button class="page-link" @onclick="() => ChangePage(currentPage + 1)">Next</button>
+        </li>
+    </ul>
+</nav>
+
+@code {
+
+    public record UserDTO(Guid Id, string Email, string? UserName, IList<string> Roles);
+
+    public class PagedResult<T>
+    {
+        public List<T> Items { get; set; } = [];
+        public int TotalItems { get; set; }
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
+        public int TotalPages { get; set; }
+        public bool HasPreviousPage => PageNumber > 1;
+        public bool HasNextPage => PageNumber < TotalPages;
+    }
+
+    private List<UserDTO>? users;
+    private string searchTerm = string.Empty;
+    private int currentPage = 1;
+    private int pageSize = 10;
+    private int totalPages = 1;
+    private string lastSearchTerm = string.Empty; // To prevent unnecessary reloads
+
+    protected override async Task OnInitializedAsync()
+    {
+        Http.BaseAddress = new Uri(APISettings.AuthHostAddress);
+        await LoadUsers();
+    }
+
+    private async Task LoadUsers()
+    {
+        // Construct the API URL with query parameters
+        var baseUrl = "api/auth/admin/applicationuser";
+        var apiUrl = $"{baseUrl}?PageNumber={currentPage}&PageSize={pageSize}";
+        if (!string.IsNullOrWhiteSpace(searchTerm) && searchTerm != lastSearchTerm)
+        {
+            apiUrl += $"&SearchTerm={Uri.EscapeDataString(searchTerm)}";
+            lastSearchTerm = searchTerm; // Update lastSearchTerm only when search term changes
+        }
+        else if (string.IsNullOrWhiteSpace(searchTerm) && !string.IsNullOrEmpty(lastSearchTerm))
+        {
+            // If search term is cleared, reset lastSearchTerm and reload from the first page
+            lastSearchTerm = string.Empty;
+            currentPage = 1;
+            apiUrl = $"{baseUrl}?PageNumber={currentPage}&PageSize={pageSize}";
+        }
+
+
+        var response = await Http.GetFromJsonAsync<PagedResult<UserDTO>>(apiUrl);
+
+        if (response != null)
+        {
+            users = response.Items.ToList();
+            totalPages = response.TotalPages;
+            // Ensure current page is valid
+            if (currentPage > totalPages && totalPages > 0)
+            {
+                currentPage = totalPages;
+                // Re-load if page number became invalid after data load
+                await LoadUsers();
+                return;
+            }
+        }
+        else
+        {
+            users = new List<UserDTO>(); // Ensure users is not null
+            totalPages = 1;
+        }
+        StateHasChanged();
+    }
+
+    private void NavigateToEdit(Guid userId)
+    {
+        NavigationManager.NavigateTo($"/admin/users/edit/{userId}");
+    }
+
+    private async Task HandleSearchKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" || string.IsNullOrWhiteSpace(searchTerm))
+        {
+            currentPage = 1; // Reset to first page on new search
+            await LoadUsers();
+        }
+    }
+
+    private async Task ChangePage(int pageNumber)
+    {
+        if (pageNumber >= 1 && pageNumber <= totalPages)
+        {
+            currentPage = pageNumber;
+            await LoadUsers();
+        }
+    }
+
+    // Implement DeleteUser if needed
+    // private async Task DeleteUser(Guid userId) { ... }
+}

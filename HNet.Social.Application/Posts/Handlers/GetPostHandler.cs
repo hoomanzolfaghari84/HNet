@@ -1,6 +1,6 @@
-﻿using HNet.Domain.Contracts;
-using HNet.Domain.Models.Posts;
-using HNet.Domain.Models.Profiles;
+﻿using HNet.Social.Domain.Contracts;
+using HNet.Social.Domain.Models.Profiles;
+using HNet.Social.Domain.Models.Posts;
 using System;
 using System.Collections.Generic;
 using System.Text;

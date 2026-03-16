@@ -1,6 +1,6 @@
 ﻿using HNet.Domain.Contracts;
-using HNet.Domain.Models.Profiles;
-using HNet.Domain.Models.Profiles.ValueObjects;
+using HNet.Social.Domain.Models.Profiles;
+using HNet.Social.Domain.Models.Profiles.ValueObjects;
 using HNet.Social.Application.Abstractions;
 
 namespace HNet.Social.Application.Profiles.Handlers

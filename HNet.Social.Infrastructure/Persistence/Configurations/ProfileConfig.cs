@@ -1,4 +1,4 @@
-﻿using HNet.Domain.Models.Profiles;
+﻿using HNet.Social.Domain.Models.Profiles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;

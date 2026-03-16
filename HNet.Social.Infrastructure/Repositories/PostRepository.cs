@@ -1,5 +1,5 @@
-﻿using HNet.Domain.Contracts;
-using HNet.Domain.Models.Posts;
+﻿using HNet.Social.Domain.Contracts;
+using HNet.Social.Domain.Models.Posts;
 using HNet.Social.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -28,5 +28,20 @@ namespace HNet.Social.Infrastructure.Repositories
 
         public Task SaveChangesAsync(CancellationToken ct = default)
             => _db.SaveChangesAsync(ct);
+
+        public Task<List<Post>> GetAllAsync(Guid? profileId, Guid? userId = null, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task Delete(Post post, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task Delete(Guid id, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

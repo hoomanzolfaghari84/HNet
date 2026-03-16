@@ -1,11 +1,12 @@
-﻿using System;
+﻿using HNet.Domain.Models;
+using HNet.Social.Domain.Models.Posts.Entities;
+using HNet.Social.Domain.Models.Posts.ValueObjects;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace HNet.Domain.Models.Posts;
+namespace HNet.Social.Domain.Models.Posts;
 
-using Entities;
-using HNet.Domain.Models.Posts.ValueObjects;
 
 public class Post : AggregateRoot<Guid>
 {

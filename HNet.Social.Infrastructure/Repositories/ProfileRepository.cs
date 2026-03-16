@@ -1,5 +1,5 @@
 ﻿using HNet.Domain.Contracts;
-using HNet.Domain.Models.Profiles;
+using HNet.Social.Domain.Models.Profiles;
 using HNet.Social.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
