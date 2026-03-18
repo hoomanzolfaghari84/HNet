@@ -1,5 +1,4 @@
 using HNet.BlazorApp.Client.Options;
-using HNet.BlazorApp.Client.Services;
 using HNet.BlazorApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,10 +7,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
-
-builder.Services.AddScoped<AuthMessageHandler>();
-builder.Services.AddHttpClient("AuthorizedAPI").
-    AddHttpMessageHandler<AuthMessageHandler>();
 
 builder.Services.AddSingleton<APISettings>();
 
