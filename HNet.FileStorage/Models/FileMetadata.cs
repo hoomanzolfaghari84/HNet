@@ -1,33 +1,113 @@
-﻿namespace HNet.FileStorage.Models
+﻿namespace HNet.FileStorage.API.Models
 {
     public class FileMetadata
     {
+        public Guid Id { get; private set; }
+        //public Guid OwnerId { get; private set; }
+        public string FileName { get; private set; } = default!; // Original file name used as a display name
+        public string ContentType { get; private set; } = default!;
+        public string FileExtension { get; private set; } = default!;
+        public long Size { get; private set; }
 
-        public static readonly IReadOnlyList<string> AllowedExtensions = ["jpg", "png"];
+        // Storage information
+        public string StorageKey { get; private set; } = default!; // unique key inside storage
+        public string Bucket { get; private set; } = default!;
+        public string StorageProvider { get; private set; } = default!; // local, s3, etc.
 
-        public Guid Id { get; set; }
-        public string FileName { get; set; } = default!;
-        public string ContentType { get; set; } = default!;
-        public string OwnerId { get; set; } = default!;
-        public string StoragePath { get; set; } = default!;
-        public string FileExtension { get; set; } = default!;
-        public DateTime CreatedAt { get; set; }
-        public DateTime ModifiedAt { get; set; }
-        public bool IsDeleted { get; set; }
+        // Lifecycle
+        public DateTime CreatedAt { get; private set; }
+        public DateTime ModifiedAt { get; private set; }
+
+        public bool IsDeleted { get; private set; }
+        public DateTime? DeletedAt { get; private set; }
+
+        // Future Stuff:
+        //public string? Checksum { get; private set; }
+        //public string? ETag { get; private set; }
+        //public string? MetadataJson { get; private set; }
+
         private FileMetadata() { }
 
-        public FileMetadata(string fileName, string contentType, string ownerId, string storagePath, string fileExtension)
+        public FileMetadata(
+            string fileName,
+            //Guid ownerId,
+            string contentType,
+            string storageKey,
+            string bucket,
+            string storageProvider,
+            string fileExtension,
+            long size)
         {
             Id = Guid.NewGuid();
+            Construct(fileName,
+            //Guid ownerId,
+            contentType,
+            storageKey,
+            bucket,
+            storageProvider,
+            fileExtension,
+            size);
+        }
+
+        public FileMetadata(
+            Guid id,
+            string fileName,
+            //Guid ownerId,
+            string contentType,
+            string storageKey,
+            string bucket,
+            string storageProvider,
+            string fileExtension,
+            long size)
+        {
+            Id = id;
+            Construct(fileName,
+            //Guid ownerId,
+            contentType,
+            storageKey,
+            bucket,
+            storageProvider,
+            fileExtension,
+            size);
+        }
+
+
+        private void Construct(string fileName,
+            //Guid ownerId,
+            string contentType,
+            string storageKey,
+            string bucket,
+            string storageProvider,
+            string fileExtension,
+            long size)
+        {
+            //OwnerId = ownerId;
             FileName = fileName;
             ContentType = contentType;
-            OwnerId = ownerId;
-            StoragePath = storagePath;
-            if(!AllowedExtensions.Contains(fileExtension)) throw new ArgumentException("File extension not allowed.");
-            FileExtension = fileExtension;
+            StorageKey = storageKey;
+            Bucket = bucket;
+            StorageProvider = storageProvider;
+
+            FileExtension = NormalizeExtension(fileExtension);
+            Size = size;
+
             CreatedAt = DateTime.UtcNow;
             ModifiedAt = DateTime.UtcNow;
-            IsDeleted = false;
+        }
+
+        public void MarkDeleted()
+        {
+            IsDeleted = true;
+            DeletedAt = DateTime.UtcNow;
+            ModifiedAt = DateTime.UtcNow;
+        }
+
+        private static string NormalizeExtension(string ext)
+        {
+            if (string.IsNullOrWhiteSpace(ext))
+                throw new ArgumentException("Invalid file extension.");
+
+            return ext.Trim().ToLowerInvariant().Replace(".", "");
         }
     }
 }

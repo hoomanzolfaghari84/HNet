@@ -1,7 +1,7 @@
-﻿using HNet.FileStorage.Models;
+﻿using HNet.FileStorage.API.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace HNet.FileStorage.Infrastructure
+namespace HNet.FileStorage.API.Infrastructure.Persistence
 {
     public class FileDbContext : DbContext
     {
