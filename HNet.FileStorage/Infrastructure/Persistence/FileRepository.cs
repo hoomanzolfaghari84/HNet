@@ -19,5 +19,10 @@ namespace HNet.FileStorage.API.Infrastructure.Persistence
         {
             throw new NotImplementedException();
         }
+
+        public Task SaveChangesAsync(CancellationToken ct)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

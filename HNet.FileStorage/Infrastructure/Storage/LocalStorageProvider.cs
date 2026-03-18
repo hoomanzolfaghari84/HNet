@@ -19,7 +19,7 @@ namespace HNet.FileStorage.API.Infrastructure.Storage
         }
         public Task<Stream> GetAsync(Guid fileId)
         {
-            var path = Directory.GetFiles(_basePath)
+            var path = Directory.GetFiles(_rootPath)
                             .FirstOrDefault(f => Path.GetFileNameWithoutExtension(f) == fileId.ToString());
             if (path == null) throw new FileNotFoundException();
             return Task.FromResult<Stream>(File.OpenRead(path));
@@ -39,6 +39,16 @@ namespace HNet.FileStorage.API.Infrastructure.Storage
             {
                 Directory.Delete(fullPath, true);
             }
+        }
+
+        public Task TryDeleteAsync(FileMetadata metadata, CancellationToken ct)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<Stream> OpenReadAsync(FileMetadata metadata, CancellationToken ct)
+        {
+            throw new NotImplementedException();
         }
 
         //public string GetPublicUrl(string key)

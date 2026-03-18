@@ -15,6 +15,10 @@
 	</PackageReference>
 	<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.3" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HNet.FileStorage.Contracts\HNet.FileStorage.Contracts.csproj" />
+  </ItemGroup>
 	
 
 </Project>

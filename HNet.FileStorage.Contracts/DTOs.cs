@@ -4,36 +4,23 @@ using System.Text;
 
 namespace HNet.FileStorage.Contracts
 {
-    public class FileInfoDTO
-    {
-        public Guid Id { get; set; }
+    public record DirectFileUploadRequest( // used by internal services gRPC
+        string FileName,
+        string Bucket,
+        string ContentType,
+        string Extension,
+        int Size
+        );
 
-        public string FileName { get; set; } = default!;
+    public record GetUploadUrlRequest( // used by internal services gRPC
+        string FileName,
+        string Bucket,
+        string ContentType,
+        string Extension,
+        int Size,
+        int TtlMinutes = 5
+        );
 
-        public string ContentType { get; set; } = default!;
+    public record GetUploadUrlResponse(Guid FileId, string Url); // used by frontend to upload
 
-        public long Size { get; set; }
-    }
-
-    public class FileUploadResult
-    {
-        public Guid Id { get; set; }
-
-        public string Url { get; set; } = default!;
-    }
-
-    public class UploadTokenPayload
-    {
-        public Guid FileId { get; set; }
-
-        public string FileName { get; set; } = default!;
-
-        public string ContentType { get; set; } = default!;
-
-        public long Size { get; set; }
-
-        public string Bucket { get; set; } = default!;
-
-        public long Exp { get; set; }
-    }
 }
