@@ -1,0 +1,65 @@
+﻿@page "/login"
+@rendermode InteractiveAuto
+
+@using System.ComponentModel.DataAnnotations
+@using HNet.BlazorApp.Services
+@using HNet.BlazorApp.DTO
+
+@inject AuthService Auth
+@inject NavigationManager NavigationManager
+
+<PageTitle>Login</PageTitle>
+
+<h3>Login</h3>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        @errorMessage
+    </div>
+}
+
+<EditForm FormName="LoginForm" Model="@loginModel" OnValidSubmit="HandleLogin">
+
+    <DataAnnotationsValidator />
+    <ValidationSummary/>
+    
+    <div class="form-group">
+        <label for="email">Email address</label>
+        <InputText id="email" @bind-Value="loginModel.Email" type="email" class="form-control" />
+        <ValidationMessage For="@(() => loginModel.Email)" />
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password</label>
+        <InputText id="password" @bind-Value="loginModel.Password" type="password" class="form-control" />
+        <ValidationMessage For="@(() => loginModel.Password)" />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Login</button>
+    <a href="/register" class="btn btn-link">Don't have an account? Register</a>
+</EditForm>
+
+@code {
+    private LoginRequest loginModel = new();
+    private string errorMessage = string.Empty;
+
+    private async Task HandleLogin()
+    {
+        errorMessage = string.Empty;
+
+        var result = await Auth.Login(loginModel);
+
+        if (result.Success)
+        {
+            NavigationManager.NavigateTo("/");
+        }
+        else
+        {
+            errorMessage = result.Error ?? "Login Faild";
+        }
+    }
+
+}
+

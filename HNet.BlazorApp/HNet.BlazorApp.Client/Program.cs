@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
-builder.Services.AddScoped<HttpClient>();
+//builder.Services.AddScoped<HttpClient>();
 
-builder.Services.AddSingleton<APISettings>();
+//builder.Services.AddSingleton<APISettings>();
 
 await builder.Build().RunAsync();
 

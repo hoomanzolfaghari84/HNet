@@ -14,11 +14,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Pages\Social\Posts\" />
-    <Folder Include="Pages\Social\Profile\Components\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\..\HNet.Social.Contracts\HNet.Social.Contracts.csproj" />
   </ItemGroup>
 
