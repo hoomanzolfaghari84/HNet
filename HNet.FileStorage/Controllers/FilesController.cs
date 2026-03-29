@@ -25,7 +25,7 @@ namespace HNet.FileStorage.API.Controllers
         [Authorize(Roles ="Admin, HNetService")]
         public async Task<IActionResult> GetUploadUrl([FromBody] GetUploadUrlRequest request, CancellationToken ct)
         {
-            var url = await _fileService.GetUploadUrlAsync(
+            (Guid id, string url )= await _fileService.GetUploadUrlAsync(
                 fileName: request.FileName,
                 bucket: request.Bucket,
                 contentType: request.ContentType,
@@ -34,7 +34,7 @@ namespace HNet.FileStorage.API.Controllers
                 ttl: TimeSpan.FromMinutes(request.TtlMinutes),//TODO: decide a better logic for ttls.
                 ct);
 
-            return Ok(new { UploadUrl = url });
+            return Ok(new GetUploadUrlResponse(id, url));
         }
 
         [HttpPut("upload/{uploadId:guid}")] // public upload endpoint

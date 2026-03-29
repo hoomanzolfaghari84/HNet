@@ -11,7 +11,7 @@ namespace HNet.FileStorage.API.Application.Abstractions
             string extension,
             CancellationToken ct);
         Task<string> GetDownloadUrlAsync(FileMetadata metadata, TimeSpan ttl);
-        Task<string> GetUploadUrlAsync(string fileName,
+        Task<(Guid, string)> GetUploadUrlAsync(string fileName,
             string bucket, string contentType, string extension, long size, TimeSpan ttl, CancellationToken ct);
 
         Task<Guid> UploadFromUrlAsync(Stream content, Guid uploadId, string token, CancellationToken ct = default);

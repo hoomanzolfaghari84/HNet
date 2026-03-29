@@ -23,4 +23,5 @@ namespace HNet.FileStorage.Contracts
 
     public record GetUploadUrlResponse(Guid FileId, string Url); // used by frontend to upload
 
+
 }

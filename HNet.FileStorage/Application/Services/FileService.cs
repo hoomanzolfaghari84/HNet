@@ -101,7 +101,7 @@ namespace HNet.FileStorage.API.Application.Services
 
         // UPLOAD
 
-        public async Task<string> GetUploadUrlAsync(
+        public async Task<(Guid,string)> GetUploadUrlAsync(
             string fileName,
             string bucket,
             string contentType,
@@ -134,7 +134,7 @@ namespace HNet.FileStorage.API.Application.Services
 
             await _uploadSessionStore.SaveAsync(uploadSession, ttl, ct);
             
-            return $"/upload/{uploadId}?token={token}"; // TODO: to prevent signature reuse accross other endpoints I might include the whole url path in the signature.
+            return (uploadId, $"/upload/{uploadId}?token={token}"); // TODO: to prevent signature reuse accross other endpoints I might include the whole url path in the signature.
         }
 
         public async Task<Guid> UploadFromUrlAsync(Stream content, Guid uploadId, string token, CancellationToken ct = default) // For external clients (front-end)
