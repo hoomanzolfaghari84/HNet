@@ -11,5 +11,26 @@
         "Action": "Start"
       }
     ]
+  },
+  {
+    "Name": "Full Application",
+    "Projects": [
+      {
+        "Path": "HNet.Auth\\HNet.Auth.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "HNet.BlazorApp\\HNet.BlazorApp\\HNet.BlazorApp.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "HNet.FileStorage\\HNet.FileStorage.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "HNet.Social.API\\HNet.Social.API.csproj",
+        "Action": "Start"
+      }
+    ]
   }
 ]

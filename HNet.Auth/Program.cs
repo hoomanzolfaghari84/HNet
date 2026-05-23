@@ -10,15 +10,14 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<ApplicationDbContext>(
-    options => options.UseInMemoryDatabase(
-        builder.Configuration.GetConnectionString("InMemory")
-        //builder.Configuration.GetConnectionString("DefaultConnection")
+    options => options.UseSqlServer(
+        //builder.Configuration.GetConnectionString("InMemory")
+        builder.Configuration.GetConnectionString("Default")
         ));
 
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
@@ -63,21 +62,20 @@ builder.Services.AddControllers();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowSpecificOrigins",
-        builder => builder.WithOrigins("http://localhost:5127", "https://localhost:7246") 
+        builder => builder.WithOrigins("http://localhost:5127", "https://localhost:7246") //TODO:: Read from configuration
                        .AllowAnyMethod() 
                        .AllowAnyHeader());
 });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 
     using var scope = app.Services.CreateScope();
     var dbContext  = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    // dbContext.Database.Migrate();
+    dbContext.Database.Migrate();
 
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
     if (! await roleManager.RoleExistsAsync(ApplicationRole.Roles.Admin) )
@@ -88,19 +86,23 @@ if (app.Environment.IsDevelopment())
     {
         await roleManager.CreateAsync(new ApplicationRole(ApplicationRole.Roles.Member));
     }
+    if (!await roleManager.RoleExistsAsync(ApplicationRole.Roles.HNetService))
+    {
+        await roleManager.CreateAsync(new ApplicationRole(ApplicationRole.Roles.HNetService));
+    }
 
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
     if( ! await userManager.Users.AnyAsync(u => u.UserName == "admin" && u.Email == "admin@hnet.com"))
     {
-        //using var transaction = await dbContext.Database.BeginTransactionAsync();
+        using var transaction = await dbContext.Database.BeginTransactionAsync(); // TODO: check if this is necessary, since Identity should handle transactions internally.
 
         var user = new ApplicationUser()
         {
             UserName = "admin",
-            Email = "admin@HNet.com"
+            Email = "admin@hnet.com"
         };
 
-        IdentityResult identityResult = await userManager.CreateAsync(user, "Admin#1234");
+        IdentityResult identityResult = await userManager.CreateAsync(user, "Admin#1234"); // TODO: remove later
 
         if (!identityResult.Succeeded)
         {
@@ -110,28 +112,27 @@ if (app.Environment.IsDevelopment())
         IdentityResult addToRoleResult = await userManager.AddToRoleAsync(user, ApplicationRole.Roles.Admin);
         
         if (!addToRoleResult.Succeeded)
-        {
-            
+        {   
             throw new Exception("Admin not added to their role.");
         }
 
-        //await transaction.CommitAsync();
+        await transaction.CommitAsync();
     }
 
 }
 
+app.UseHttpsRedirection();
+
 app.UseCors("AllowSpecificOrigins");
 
-app.MapControllers();
+app.UseAuthentication();
+app.UseAuthorization();
 
+// Endpoints
 var authGroup = app.MapGroup("api/auth");
 LoginUser.MapEndpoint(authGroup);
 RegisterUser.MapEndpoint(authGroup);
 
-
-app.UseHttpsRedirection();
-
-app.UseAuthentication();
-app.UseAuthorization();
+app.MapControllers();
 
 app.Run();

@@ -12,7 +12,8 @@ namespace HNet.Auth.Models
         {
             public const string Admin = "Admin";
             public const string Member = "Member";
-            public static readonly IList<string> RolesList = [Admin, Member];
+            public const string HNetService = "HNetService";
+            public static readonly IList<string> RolesList = [Admin, Member, HNetService];
         }
 
         public ApplicationRole() { }

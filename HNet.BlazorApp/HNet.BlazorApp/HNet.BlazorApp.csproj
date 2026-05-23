@@ -15,8 +15,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\HNet.Social.Contracts\HNet.Social.Contracts.csproj" />
     <ProjectReference Include="..\HNet.BlazorApp.Client\HNet.BlazorApp.Client.csproj" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.3" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.8" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.0" />
   </ItemGroup>
 
 </Project>

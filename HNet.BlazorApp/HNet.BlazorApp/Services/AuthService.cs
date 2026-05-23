@@ -8,13 +8,14 @@ namespace HNet.BlazorApp.Services
     public class AuthService
     {
         private readonly HttpClient _httpClient;
-        private readonly JwtService _jwtService;
+        private readonly AuthTokenService _jwtService;
         public AuthService(HttpClient httpClient,
-            JwtService jwtService,
-            IOptions<APISettings> apiOptions)
+            AuthTokenService jwtService
+            //IOptions<APISettings> apiOptions
+            )
         {
             _httpClient = httpClient;
-            _httpClient.BaseAddress = new Uri($"{apiOptions.Value.AuthHostAddress}/api/auth/");
+            //_httpClient.BaseAddress = new Uri($"{apiOptions.Value.AuthHostAddress}/api/auth/");
 
             _jwtService = jwtService;
         }
@@ -33,7 +34,7 @@ namespace HNet.BlazorApp.Services
 
                 var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
                 if (result is null) return ServiceResult.Fail("Authentication Failed");
-                await _jwtService.SaveJwtToken(result.Token);
+                await _jwtService.SaveTokenAsync(result.Token);
                     return ServiceResult.Ok();
             }
             catch (Exception ex)

@@ -16,27 +16,26 @@ builder.Services.Configure<APISettings>(builder.Configuration.GetSection("APISet
 
 builder.Services.AddScoped<ProtectedLocalStorage>();
 builder.Services.AddScoped<AuthService>();
-
+builder.Services.AddScoped<AuthTokenService>();
 builder.Services.AddScoped<JwtAuthHandler>();
 
 builder.Services.AddHttpClient<AuthService>((sp, client) =>
 {
     var apiOptions = sp.GetRequiredService<IOptions<APISettings>>().Value;
     client.BaseAddress = new Uri($"{apiOptions.AuthHostAddress}/api/auth/");
+    //client.BaseAddress = new Uri(
+    //    $"{builder.Configuration["APISettings:AuthHostAddress"]}/api/auth/");
 });
 
 // HttpClient that attaches JWT automatically for calling other APIs
 builder.Services.AddHttpClient("HNetApi"
-//    , (sp, client) =>
-//{
-//    var apiOptions = sp.GetRequiredService<IOptions<APISettings>>().Value;
-//    client.BaseAddress = new Uri(apiOptions.ApiHostAddress); // e.g. https://api.hnet.com/
-//}
+    , (sp, client) =>
+{
+    var apiOptions = sp.GetRequiredService<IOptions<APISettings>>().Value;
+    client.BaseAddress = new Uri(apiOptions.SocialHostAddress); // probably should be the nginx gateway address in production
+}
 )
 .AddHttpMessageHandler<JwtAuthHandler>();
-
-//builder.Logging.AddFilter("System.Net.Http.HttpClient", LogLevel.Trace);
-
 
 var app = builder.Build();
 
